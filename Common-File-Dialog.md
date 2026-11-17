@@ -57,6 +57,7 @@ The latter two methods, `NewFileSaveDialog` and `NewFileOpenDialog`, create and 
 > The **HWND** property was designed to retrieve the window handle of the dialog itself through the use of [`IOleWindow::GetWindow`](https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-iolewindow-getwindow) method. But unfortunately, due to a weird bug in the module, this property currently doesn't work and generates a run-time error. If you could find out how to fix the problem, then you're welcome to modify the module source code and submit a pull request.
 
 # Example
+The following examples are taken from the file `maketiffX.js`.
 
 ```js
 var dialog = station.NewFileOpenDialog();
