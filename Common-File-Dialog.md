@@ -55,3 +55,31 @@ The latter two methods, `NewFileSaveDialog` and `NewFileOpenDialog`, create and 
 
 > [!NOTE]
 > The **HWND** property was designed to retrieve the window handle of the dialog itself through the use of [`IOleWindow::GetWindow`](https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-iolewindow-getwindow) method. But unfortunately, due to a weird bug in the module, this property currently doesn't work and generates a run-time error. If you could find out how to fix the problem, then you're welcome to modify the module source code and submit a pull request.
+
+# Example
+
+```js
+var dialog = station.NewFileOpenDialog();
+dialog.Options |= FOS_FORCEFILESYSTEM | FOS_ALLOWMULTISELECT;
+dialog.Filter = "Bitmap Files (*.bmp;*.dib)\0*.bmp;*.dib\0PNG (*.png)\0*.png\0GIF (*.gif)\0*.gif\0JPEG (*.jpg;*.jpeg;*.jpe;*.jfif)\0*.jpg;*.jpeg;*.jpe;*.jfif\0TIFF (*.tif;*.tiff)\0*.tif;*.tiff\0All Image Files\0*.bmp;*.dib;*.png;*.gif;*.jpg;*.jpeg;*.jpe;*.jfif;*.tif;*.tiff\0All Files\0*.*";
+dialog.FilterIndex = 6;
+dialog.Title = "Select Pages of TIFF";
+if (!dialog.Show(station.ConsoleWindow))
+    WSH.Quit(102);
+
+var selectedFiles = dialog.Results;
+for (var i = 0; i < selectedFiles.length; i++)
+    loadFrame(selectedFiles[i]);
+```
+
+```js
+var dialog = station.NewFileSaveDialog();
+dialog.Options |= FOS_FORCEFILESYSTEM;
+dialog.Filter = "TIFF Files (*.tif;*.tiff)\0*.tif;*.tiff\0All Files\0*.*";
+dialog.FilterIndex = 1;
+dialog.Title = "Save TIFF File as...";
+if (!dialog.Show(station.ConsoleWindow))
+    WSH.Quit(101);
+
+outputFileName = dialog.Result;
+```
