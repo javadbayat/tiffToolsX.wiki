@@ -21,3 +21,9 @@ Doing so causes the module to automatically predefine all the relevant Win32 con
 * [FDE_SHAREVIOLATION_RESPONSE](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/ne-shobjidl_core-fde_shareviolation_response)
 
 # Usage
+Apart from `ScriptRoot`, the **Station** object has three other members: `ConsoleWindow`, `NewFileSaveDialog`, and `NewFileOpenDialog`.
+
+The `ConsoleWindow` property of the **Station** object retrieves the window handle used by the console associated with the current process. This is useful in cases where you want the console window to be the parent window of your common file dialogs. If the current process has no console, this property returns zero.
+
+The latter two methods, `NewFileSaveDialog` and `NewFileOpenDialog`, create and return a `FileSaveDialog` object and a `FileOpenDialog` object, respectively. The properties and methods of these two objects are listed below along with their syntax. Almost all of them behave similar to the methods of the [IFileDialog](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog), [IFileDialog2](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl/nn-shobjidl-ifiledialog2), [IFileOpenDialog](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileopendialog), and [IFileSaveDialog](https://learn.microsoft.com/en-us/windows/desktop/api/Shobjidl_core/nn-shobjidl_core-ifilesavedialog) interfaces.
+
